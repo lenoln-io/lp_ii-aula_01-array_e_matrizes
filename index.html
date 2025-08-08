@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lógica de Programação II - Arrays e Matrizes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sage: {
+                50: "#f6f7f6",
+                100: "#e3e8e3",
+                200: "#c7d2c7",
+                300: "#a3b5a3",
+                400: "#7a947a",
+                500: "#5a7a5a",
+                600: "#486248",
+                700: "#3d523d",
+                800: "#334433",
+                900: "#2d3a2d",
+              },
+              "emerald-custom": {
+                50: "#ecfdf5",
+                100: "#d1fae5",
+                200: "#a7f3d0",
+                300: "#6ee7b7",
+                400: "#34d399",
+                500: "#10b981",
+                600: "#059669",
+                700: "#047857",
+                800: "#065f46",
+                900: "#064e3b",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              mono: ["JetBrains Mono", "Courier New", "monospace"],
+            },
+            animation: {
+              "fade-in": "fadeIn 0.6s ease-out",
+              "slide-up": "slideUp 0.5s ease-out",
+              "pulse-soft": "pulseSoft 2s ease-in-out infinite",
+              "glow-soft": "glowSoft 3s ease-in-out infinite alternate",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-gradient-to-br from-sage-50 to-emerald-custom-50 text-sage-800 font-sans"
+  >
+    <div class="min-h-screen">
+      <!-- Header Sofisticado -->
+      <header
+        class="bg-white/80 backdrop-blur-sm border-b border-sage-200 sticky top-0 z-50"
+      >
+        <div class="max-w-7xl mx-auto px-6 py-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-2xl font-semibold text-sage-800">
+                Lógica de Programação II • Arrays & Matrizes
+              </h1>
+            </div>
+            <div class="flex items-center space-x-4">
+              <div class="bg-emerald-custom-100 px-4 py-2 rounded-full">
+                <span
+                  class="text-emerald-custom-700 font-medium text-sm"
+                  id="currentModule"
+                  >1 de 10</span
+                >
+              </div>
+              <div class="w-32 bg-sage-200 rounded-full h-2">
+                <div
+                  class="progress-indicator h-2 rounded-full transition-all duration-500"
+                  id="progressBar"
+                  style="width: 12.5%"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Container Principal -->
+      <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Slide 1: Introdução Metodológica -->
+        <div class="slide active space-y-8">
+          <div class="text-center mb-12 animate-fade-in">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Estruturas de Dados Fundamentais
+            </h2>
+            <p class="text-md text-sage-600 max-w-3xl mx-auto leading-relaxed">
+                Modelos organizacionais que permitem armazenar, gerenciar e manipular dados de forma eficiente em sistemas computacionais. 
+                Elas são essenciais para a programação, pois influenciam diretamente a performance de algoritmos e sistemas. Entre as principais estruturas estão listas, árvores, grafos, pilhas, filas e tabelas hash. 
+            </p>
+          </div>
+
+          <!-- Metodologia Visual -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div
+              class="methodology-card rounded-2xl p-6 text-center interactive-element"
+            >
+              <div
+                class="w-16 h-16 bg-emerald-custom-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-2xl">🎯</span>
+              </div>
+              <h3 class="font-semibold text-sage-800 mb-2">Conceito</h3>
+              <p class="text-sage-600 text-sm">Fundamentos teóricos claros</p>
+            </div>
+            <div
+              class="methodology-card rounded-2xl p-6 text-center interactive-element"
+            >
+              <div
+                class="w-16 h-16 bg-emerald-custom-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-2xl">👁️</span>
+              </div>
+              <h3 class="font-semibold text-sage-800 mb-2">Visualização</h3>
+              <p class="text-sage-600 text-sm">Simulações interativas</p>
+            </div>
+            <div
+              class="methodology-card rounded-2xl p-6 text-center interactive-element"
+            >
+              <div
+                class="w-16 h-16 bg-emerald-custom-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-2xl">💻</span>
+              </div>
+              <h3 class="font-semibold text-sage-800 mb-2">Prática</h3>
+              <p class="text-sage-600 text-sm">Exemplos executáveis</p>
+            </div>
+            <div
+              class="methodology-card rounded-2xl p-6 text-center interactive-element"
+            >
+              <div
+                class="w-16 h-16 bg-emerald-custom-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-2xl">✅</span>
+              </div>
+              <h3 class="font-semibold text-sage-800 mb-2">Validação</h3>
+              <p class="text-sage-600 text-sm">Exercícios aplicados</p>
+            </div>
+          </div>
+
+          <!-- Simulador de Array Introdutório -->
+          <div class="memory-visualization rounded-2xl p-8 animate-slide-up">
+            <h3 class="text-2xl font-semibold text-sage-800 mb-6 text-center">
+              Simulador de Array Interativo
+            </h3>
+
+            <div class="bg-white/60 rounded-xl p-6 mb-6">
+              <div class="text-center mb-4">
+                <p class="text-sage-700 mb-2">Array de Números Inteiros</p>
+                <code
+                  class="bg-sage-100 px-3 py-1 rounded text-sage-800 font-mono"
+                  >int[] numeros = {10, 25, 7, 33, 12};</code
+                >
+              </div>
+
+              <div class="flex justify-center gap-2 mb-4" id="introArray">
+                <div
+                  class="array-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightIntroCell(this, 0, 10)"
+                >
+                  <span class="text-lg">10</span>
+                  <span class="text-xs opacity-80">0x1000</span>
+                </div>
+                <div
+                  class="array-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightIntroCell(this, 1, 25)"
+                >
+                  <span class="text-lg">25</span>
+                  <span class="text-xs opacity-80">0x1004</span>
+                </div>
+                <div
+                  class="array-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightIntroCell(this, 2, 7)"
+                >
+                  <span class="text-lg">7</span>
+                  <span class="text-xs opacity-80">0x1008</span>
+                </div>
+                <div
+                  class="array-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightIntroCell(this, 3, 33)"
+                >
+                  <span class="text-lg">33</span>
+                  <span class="text-xs opacity-80">0x100C</span>
+                </div>
+                <div
+                  class="array-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightIntroCell(this, 4, 12)"
+                >
+                  <span class="text-lg">12</span>
+                  <span class="text-xs opacity-80">0x1010</span>
+                </div>
+              </div>
+
+              <div class="flex justify-center gap-2 mb-6">
+                <div
+                  class="w-20 h-8 flex items-center justify-center text-sage-600 font-mono text-sm"
+                >
+                  [0]
+                </div>
+                <div
+                  class="w-20 h-8 flex items-center justify-center text-sage-600 font-mono text-sm"
+                >
+                  [1]
+                </div>
+                <div
+                  class="w-20 h-8 flex items-center justify-center text-sage-600 font-mono text-sm"
+                >
+                  [2]
+                </div>
+                <div
+                  class="w-20 h-8 flex items-center justify-center text-sage-600 font-mono text-sm"
+                >
+                  [3]
+                </div>
+                <div
+                  class="w-20 h-8 flex items-center justify-center text-sage-600 font-mono text-sm"
+                >
+                  [4]
+                </div>
+              </div>
+
+              <div class="bg-sage-50 rounded-lg p-4 text-center">
+                <p id="introArrayInfo" class="text-sage-700 font-medium">
+                  💡 Clique em qualquer elemento para explorar o acesso direto
+                </p>
+              </div>
+            </div>
+
+            <!-- Características Principais -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-white/60 rounded-lg p-4 text-center">
+                <div class="text-emerald-custom-600 font-semibold mb-1">
+                  Acesso O(1)
+                </div>
+                <div class="text-sage-600 text-sm">Tempo constante</div>
+              </div>
+              <div class="bg-white/60 rounded-lg p-4 text-center">
+                <div class="text-emerald-custom-600 font-semibold mb-1">
+                  Memória Contígua
+                </div>
+                <div class="text-sage-600 text-sm">Elementos sequenciais</div>
+              </div>
+              <div class="bg-white/60 rounded-lg p-4 text-center">
+                <div class="text-emerald-custom-600 font-semibold mb-1">
+                  Tipo Homogêneo
+                </div>
+                <div class="text-sage-600 text-sm">Mesmo tipo de dados</div>
+              </div>
+              <div class="bg-white/60 rounded-lg p-4 text-center">
+                <div class="text-emerald-custom-600 font-semibold mb-1">
+                  Tamanho Fixo
+                </div>
+                <div class="text-sage-600 text-sm">Definido na criação</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Conceitos Fundamentais -->
+        <div class="slide space-y-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Anatomia de um Array
+            </h2>
+            <p class="text-xl text-sage-600 max-w-3xl mx-auto">
+              Compreenda a estrutura interna e o funcionamento dos arrays na
+              memória
+            </p>
+          </div>
+
+          <!-- Visualização Avançada de Memória -->
+          <div class="memory-visualization rounded-2xl p-8">
+            <h3 class="text-2xl font-semibold text-sage-800 mb-6 text-center">
+              Simulação de Memória RAM
+            </h3>
+
+            <div class="bg-white/60 rounded-xl p-6 mb-6">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Visualização da Memória -->
+                <div>
+                  <h4 class="font-semibold text-sage-800 mb-4">
+                    Representação na Memória
+                  </h4>
+                  <div class="space-y-3">
+                    <div class="flex items-center space-x-3">
+                      <div class="w-4 h-4 bg-emerald-custom-500 rounded"></div>
+                      <span class="font-mono text-sm text-sage-700"
+                        >Endereço Base: 0x1000</span
+                      >
+                    </div>
+                    <div class="flex items-center space-x-3">
+                      <div class="w-4 h-4 bg-sage-400 rounded"></div>
+                      <span class="font-mono text-sm text-sage-700"
+                        >Tipo: int (4 bytes cada)</span
+                      >
+                    </div>
+                    <div class="flex items-center space-x-3">
+                      <div class="w-4 h-4 bg-emerald-custom-300 rounded"></div>
+                      <span class="font-mono text-sm text-sage-700"
+                        >Tamanho: 5 elementos</span
+                      >
+                    </div>
+                  </div>
+
+                  <div class="mt-6 p-4 bg-sage-50 rounded-lg">
+                    <h5 class="font-semibold text-sage-800 mb-2">
+                      Fórmula de Acesso:
+                    </h5>
+                    <code class="text-emerald-custom-700 font-mono text-sm">
+                      endereço = base + (índice × tamanho_tipo)
+                    </code>
+                  </div>
+                </div>
+
+                <!-- Calculadora de Endereços -->
+                <div>
+                  <h4 class="font-semibold text-sage-800 mb-4">
+                    Calculadora de Endereços
+                  </h4>
+                  <div class="space-y-4">
+                    <div>
+                      <label class="block text-sage-700 text-sm mb-2"
+                        >Índice do elemento:</label
+                      >
+                      <input
+                        type="number"
+                        id="indexInput"
+                        min="0"
+                        max="4"
+                        value="0"
+                        class="w-full px-3 py-2 border border-sage-300 rounded-lg focus:ring-2 focus:ring-emerald-custom-500 focus:border-transparent"
+                        onchange="calculateAddress()"
+                      />
+                    </div>
+                    <div class="bg-emerald-custom-50 p-4 rounded-lg">
+                      <div class="text-sm text-sage-700 space-y-1">
+                        <div>
+                          Endereço base: <span class="font-mono">0x1000</span>
+                        </div>
+                        <div>
+                          Índice:
+                          <span id="calcIndex" class="font-mono">0</span>
+                        </div>
+                        <div>
+                          Deslocamento:
+                          <span id="calcOffset" class="font-mono">0 bytes</span>
+                        </div>
+                        <div
+                          class="border-t border-emerald-custom-200 pt-2 mt-2"
+                        >
+                          <strong
+                            >Endereço final:
+                            <span
+                              id="calcResult"
+                              class="font-mono text-emerald-custom-700"
+                              >0x1000</span
+                            ></strong
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Array Interativo com Cálculo -->
+            <div class="bg-white/60 rounded-xl p-6">
+              <div class="flex justify-center gap-2 mb-4" id="memoryArray">
+                <div
+                  class="memory-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightMemoryCell(this, 0)"
+                >
+                  <span class="text-lg">15</span>
+                  <span class="text-xs opacity-80">0x1000</span>
+                </div>
+                <div
+                  class="memory-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightMemoryCell(this, 1)"
+                >
+                  <span class="text-lg">28</span>
+                  <span class="text-xs opacity-80">0x1004</span>
+                </div>
+                <div
+                  class="memory-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightMemoryCell(this, 2)"
+                >
+                  <span class="text-lg">9</span>
+                  <span class="text-xs opacity-80">0x1008</span>
+                </div>
+                <div
+                  class="memory-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightMemoryCell(this, 3)"
+                >
+                  <span class="text-lg">42</span>
+                  <span class="text-xs opacity-80">0x100C</span>
+                </div>
+                <div
+                  class="memory-cell w-20 h-20 bg-emerald-custom-500 text-white rounded-xl flex flex-col items-center justify-center font-semibold cursor-pointer interactive-element"
+                  onclick="highlightMemoryCell(this, 4)"
+                >
+                  <span class="text-lg">7</span>
+                  <span class="text-xs opacity-80">0x1010</span>
+                </div>
+              </div>
+
+              <div class="bg-sage-50 rounded-lg p-4 text-center">
+                <p id="memoryInfo" class="text-sage-700 font-medium">
+                  Clique nos elementos para ver o cálculo de endereço em tempo
+                  real
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Sintaxe e Exemplos -->
+        <div class="slide space-y-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Sintaxe em Java
+            </h2>
+            <p class="text-xl text-sage-600 max-w-3xl mx-auto">
+              Aprenda as diferentes formas de declarar e manipular arrays
+            </p>
+          </div>
+
+          <!-- Editor de Código Interativo -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Exemplos de Declaração -->
+            <div class="space-y-6">
+              <div class="methodology-card rounded-2xl p-6">
+                <h3 class="text-xl font-semibold text-sage-800 mb-4">
+                  Formas de Declaração
+                </h3>
+
+                <div class="space-y-4">
+                  <div class="code-editor rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sage-700 font-medium text-sm"
+                        >Método 1: Tamanho Definido</span
+                      >
+                      <button
+                        onclick="runExample(1)"
+                        class="bg-emerald-custom-500 text-white px-3 py-1 rounded text-sm hover:bg-emerald-custom-600 transition-colors"
+                      >
+                        Executar
+                      </button>
+                    </div>
+                    <pre
+                      class="font-mono text-sm text-sage-800"
+                    ><code>int[] numeros = new int[5];
+// Array com 5 posições (inicializadas com 0)</code></pre>
+                  </div>
+
+                  <div class="code-editor rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sage-700 font-medium text-sm"
+                        >Método 2: Com Valores</span
+                      >
+                      <button
+                        onclick="runExample(2)"
+                        class="bg-emerald-custom-500 text-white px-3 py-1 rounded text-sm hover:bg-emerald-custom-600 transition-colors"
+                      >
+                        Executar
+                      </button>
+                    </div>
+                    <pre
+                      class="font-mono text-sm text-sage-800"
+                    ><code>String[] nomes = {"Ana", "Bruno", "Carlos"};
+// Array já preenchido</code></pre>
+                  </div>
+
+                  <div class="code-editor rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sage-700 font-medium text-sm"
+                        >Método 3: Declaração Separada</span
+                      >
+                      <button
+                        onclick="runExample(3)"
+                        class="bg-emerald-custom-500 text-white px-3 py-1 rounded text-sm hover:bg-emerald-custom-600 transition-colors"
+                      >
+                        Executar
+                      </button>
+                    </div>
+                    <pre
+                      class="font-mono text-sm text-sage-800"
+                    ><code>double[] notas;
+notas = new double[10];
+// Declaração e inicialização separadas</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visualização dos Exemplos -->
+            <div class="methodology-card rounded-2xl p-6">
+              <h3 class="text-xl font-semibold text-sage-800 mb-4">
+                Visualização em Tempo Real
+              </h3>
+
+              <div
+                id="exampleVisualization"
+                class="bg-sage-50 rounded-lg p-6 min-h-64 flex items-center justify-center"
+              >
+                <div class="text-center text-sage-600">
+                  <div class="text-4xl mb-4">🎯</div>
+                  <p>
+                    Clique em "Executar" nos exemplos ao lado para ver a
+                    visualização
+                  </p>
+                </div>
+              </div>
+
+              <div
+                id="exampleOutput"
+                class="mt-4 bg-emerald-custom-50 rounded-lg p-4 hidden"
+              >
+                <h4 class="font-semibold text-emerald-custom-800 mb-2">
+                  Saída do Console:
+                </h4>
+                <pre
+                  id="consoleOutput"
+                  class="font-mono text-sm text-emerald-custom-700"
+                ></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Operações e Algoritmos -->
+        <div class="slide space-y-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Operações Fundamentais
+            </h2>
+            <p class="text-xl text-sage-600 max-w-3xl mx-auto">
+              Explore algoritmos essenciais para manipulação de arrays
+            </p>
+          </div>
+
+          <!-- Simulador de Algoritmos -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Busca Linear -->
+            <div class="methodology-card rounded-2xl p-6">
+              <h3 class="text-xl font-semibold text-sage-800 mb-4">
+                Busca Linear Interativa
+              </h3>
+
+              <div class="space-y-4">
+                <div class="flex items-center space-x-4">
+                  <label class="text-sage-700 font-medium">Buscar valor:</label>
+                  <input
+                    type="number"
+                    id="searchValue"
+                    value="25"
+                    class="px-3 py-2 border border-sage-300 rounded-lg focus:ring-2 focus:ring-emerald-custom-500 focus:border-transparent"
+                  />
+                  <button
+                    onclick="startLinearSearch()"
+                    class="bg-emerald-custom-500 text-white px-4 py-2 rounded-lg hover:bg-emerald-custom-600 transition-colors"
+                  >
+                    Buscar
+                  </button>
+                </div>
+
+                <div class="flex justify-center gap-2 mb-4" id="searchArray">
+                  <div
+                    class="search-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    10
+                  </div>
+                  <div
+                    class="search-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    25
+                  </div>
+                  <div
+                    class="search-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    7
+                  </div>
+                  <div
+                    class="search-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    33
+                  </div>
+                  <div
+                    class="search-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    12
+                  </div>
+                </div>
+
+                <div class="bg-sage-50 rounded-lg p-4">
+                  <div class="text-sm text-sage-700 space-y-1">
+                    <div>
+                      Comparações:
+                      <span id="comparisons" class="font-mono font-semibold"
+                        >0</span
+                      >
+                    </div>
+                    <div>
+                      Complexidade:
+                      <span class="font-mono text-emerald-custom-700"
+                        >O(n)</span
+                      >
+                    </div>
+                    <div
+                      id="searchResult"
+                      class="font-semibold text-emerald-custom-700"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ordenação por Bolha -->
+            <div class="methodology-card rounded-2xl p-6">
+              <h3 class="text-xl font-semibold text-sage-800 mb-4">
+                Bubble Sort Visualizado
+              </h3>
+
+              <div class="space-y-4">
+                <div class="flex items-center space-x-4">
+                  <button
+                    onclick="startBubbleSort()"
+                    class="bg-emerald-custom-500 text-white px-4 py-2 rounded-lg hover:bg-emerald-custom-600 transition-colors"
+                  >
+                    Ordenar
+                  </button>
+                  <button
+                    onclick="resetBubbleSort()"
+                    class="bg-sage-500 text-white px-4 py-2 rounded-lg hover:bg-sage-600 transition-colors"
+                  >
+                    Resetar
+                  </button>
+                  <div class="text-sage-700 text-sm">
+                    Velocidade:
+                    <select
+                      id="sortSpeed"
+                      class="ml-2 px-2 py-1 border border-sage-300 rounded"
+                    >
+                      <option value="1000">Lenta</option>
+                      <option value="500" selected>Normal</option>
+                      <option value="200">Rápida</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex justify-center gap-2 mb-4" id="sortArray">
+                  <div
+                    class="sort-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    64
+                  </div>
+                  <div
+                    class="sort-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    34
+                  </div>
+                  <div
+                    class="sort-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    25
+                  </div>
+                  <div
+                    class="sort-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    12
+                  </div>
+                  <div
+                    class="sort-cell w-16 h-16 bg-sage-300 text-sage-800 rounded-lg flex items-center justify-center font-semibold"
+                  >
+                    22
+                  </div>
+                </div>
+
+                <div class="bg-sage-50 rounded-lg p-4">
+                  <div class="text-sm text-sage-700 space-y-1">
+                    <div>
+                      Trocas realizadas:
+                      <span id="swaps" class="font-mono font-semibold">0</span>
+                    </div>
+                    <div>
+                      Complexidade:
+                      <span class="font-mono text-emerald-custom-700"
+                        >O(n²)</span
+                      >
+                    </div>
+                    <div
+                      id="sortStatus"
+                      class="font-semibold text-emerald-custom-700"
+                    >
+                      Pronto para ordenar
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: Matrizes -->
+        <div class="slide space-y-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Matrizes (Arrays 2D)
+            </h2>
+            <p class="text-xl text-sage-600 max-w-3xl mx-auto">
+              Estruturas bidimensionais para organizar dados em linhas e colunas
+            </p>
+          </div>
+
+          <!-- Simulador de Matriz -->
+          <div class="memory-visualization rounded-2xl p-8">
+            <h3 class="text-2xl font-semibold text-sage-800 mb-6 text-center">
+              Matriz Interativa 4×4
+            </h3>
+
+            <div class="bg-white/60 rounded-xl p-6 mb-6">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Matriz Visual -->
+                <div>
+                  <div
+                    class="grid grid-cols-4 gap-2 max-w-64 mx-auto mb-4"
+                    id="matrixGrid"
+                  >
+                    <!-- Matriz será gerada dinamicamente -->
+                  </div>
+
+                  <div class="text-center space-y-2">
+                    <div class="text-sage-700 text-sm">
+                      <code class="bg-sage-100 px-2 py-1 rounded font-mono"
+                        >int[][] matriz = new int[4][4];</code
+                      >
+                    </div>
+                    <div id="matrixInfo" class="text-sage-600 text-sm">
+                      Clique em qualquer célula para explorar
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Controles e Informações -->
+                <div class="space-y-4">
+                  <div>
+                    <h4 class="font-semibold text-sage-800 mb-3">
+                      Operações na Matriz
+                    </h4>
+                    <div class="space-y-2">
+                      <button
+                        onclick="highlightDiagonal()"
+                        class="w-full bg-emerald-custom-500 text-white py-2 rounded-lg hover:bg-emerald-custom-600 transition-colors"
+                      >
+                        Destacar Diagonal Principal
+                      </button>
+                      <button
+                        onclick="highlightSecondaryDiagonal()"
+                        class="w-full bg-sage-500 text-white py-2 rounded-lg hover:bg-sage-600 transition-colors"
+                      >
+                        Destacar Diagonal Secundária
+                      </button>
+                      <button
+                        onclick="fillRandomMatrix()"
+                        class="w-full bg-emerald-custom-400 text-white py-2 rounded-lg hover:bg-emerald-custom-500 transition-colors"
+                      >
+                        Preencher Aleatoriamente
+                      </button>
+                      <button
+                        onclick="clearMatrix()"
+                        class="w-full bg-sage-400 text-white py-2 rounded-lg hover:bg-sage-500 transition-colors"
+                      >
+                        Limpar Matriz
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="bg-sage-50 rounded-lg p-4">
+                    <h5 class="font-semibold text-sage-800 mb-2">
+                      Informações:
+                    </h5>
+                    <div class="text-sm text-sage-700 space-y-1">
+                      <div>Dimensões: <span class="font-mono">4 × 4</span></div>
+                      <div>
+                        Total de elementos: <span class="font-mono">16</span>
+                      </div>
+                      <div>
+                        Soma diagonal principal:
+                        <span id="diagonalSum" class="font-mono font-semibold"
+                          >0</span
+                        >
+                      </div>
+                      <div>
+                        Elemento selecionado:
+                        <span
+                          id="selectedElement"
+                          class="font-mono font-semibold"
+                          >Nenhum</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Código da Matriz -->
+          <div class="methodology-card rounded-2xl p-6">
+            <h3 class="text-xl font-semibold text-sage-800 mb-4">
+              Sintaxe para Matrizes
+            </h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="code-editor rounded-lg p-4">
+                <h4 class="font-semibold text-sage-800 mb-2">
+                  Declaração e Inicialização
+                </h4>
+                <pre
+                  class="font-mono text-sm text-sage-800"
+                ><code>// Declaração com dimensões
+int[][] matriz = new int[3][4];
+
+// Inicialização com valores
+int[][] valores = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};</code></pre>
+              </div>
+
+              <div class="code-editor rounded-lg p-4">
+                <h4 class="font-semibold text-sage-800 mb-2">
+                  Percorrendo a Matriz
+                </h4>
+                <pre
+                  class="font-mono text-sm text-sage-800"
+                ><code>// Loop aninhado
+for(int i = 0; i < matriz.length; i++) {
+    for(int j = 0; j < matriz[i].length; j++) {
+        System.out.print(matriz[i][j] + " ");
+    }
+    System.out.println();
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 6: Exercício Prático -->
+        <div class="slide space-y-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Exercício Prático
+            </h2>
+            <p class="text-xl text-sage-600 max-w-3xl mx-auto">
+              Sistema de Gerenciamento de Notas
+            </p>
+          </div>
+
+          <!-- Exercício Interativo -->
+          <div class="methodology-card rounded-2xl p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Descrição do Exercício -->
+              <div>
+                <h3 class="text-xl font-semibold text-sage-800 mb-4">
+                  📝 Desafio: Sistema de Notas
+                </h3>
+
+                <div
+                  class="bg-emerald-custom-50 border border-emerald-custom-200 rounded-lg p-6 mb-6"
+                >
+                  <h4 class="font-semibold text-emerald-custom-800 mb-3">
+                    Objetivos:
+                  </h4>
+                  <ul class="space-y-2 text-emerald-custom-700">
+                    <li class="flex items-start">
+                      <span class="text-emerald-custom-500 mr-2">•</span>
+                      Criar um array para armazenar 8 notas
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-emerald-custom-500 mr-2">•</span>
+                      Calcular a média da turma
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-emerald-custom-500 mr-2">•</span>
+                      Encontrar a maior e menor nota
+                    </li>
+                    <li class="flex items-start">
+                      <span class="text-emerald-custom-500 mr-2">•</span>
+                      Contar quantos alunos ficaram acima da média
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="space-y-4">
+                  <h4 class="font-semibold text-sage-800">
+                    Insira as notas (0-10):
+                  </h4>
+                  <div class="grid grid-cols-2 gap-2" id="gradeInputs">
+                    <!-- Inputs serão gerados dinamicamente -->
+                  </div>
+                  <button
+                    onclick="calculateGrades()"
+                    class="w-full bg-emerald-custom-500 text-white py-3 rounded-lg hover:bg-emerald-custom-600 transition-colors font-semibold"
+                  >
+                    Calcular Resultados
+                  </button>
+                </div>
+              </div>
+
+              <!-- Resultados e Visualização -->
+              <div>
+                <h3 class="text-xl font-semibold text-sage-800 mb-4">
+                  📊 Resultados
+                </h3>
+
+                <div id="gradeResults" class="space-y-4">
+                  <div class="bg-sage-50 rounded-lg p-6 text-center">
+                    <div class="text-4xl mb-4">📈</div>
+                    <p class="text-sage-600">
+                      Insira as notas e clique em "Calcular Resultados" para ver
+                      a análise
+                    </p>
+                  </div>
+                </div>
+
+                <div id="gradeVisualization" class="mt-6 hidden">
+                  <h4 class="font-semibold text-sage-800 mb-3">
+                    Visualização das Notas:
+                  </h4>
+                  <div class="flex justify-center gap-1 mb-4" id="gradeArray">
+                    <!-- Visualização será gerada dinamicamente -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 7: Quiz Interativo -->
+        <div class="slide space-y-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Quiz Interativo
+            </h2>
+            <p class="text-xl text-sage-600 max-w-3xl mx-auto">
+              Teste seus conhecimentos sobre arrays e matrizes
+            </p>
+          </div>
+
+          <!-- Quiz -->
+          <div class="methodology-card rounded-2xl p-8">
+            <div class="max-w-3xl mx-auto">
+              <div id="quizContainer">
+                <!-- Quiz será gerado dinamicamente -->
+              </div>
+
+              <div class="flex justify-between items-center mt-8">
+                <div class="text-sage-600">
+                  Questão <span id="currentQuestion">1</span> de
+                  <span id="totalQuestions">5</span>
+                </div>
+                <div class="text-sage-600">
+                  Pontuação:
+                  <span
+                    id="quizScore"
+                    class="font-semibold text-emerald-custom-600"
+                    >0</span
+                  >
+                </div>
+              </div>
+
+              <div class="w-full bg-sage-200 rounded-full h-2 mt-4">
+                <div
+                  id="quizProgress"
+                  class="bg-emerald-custom-500 h-2 rounded-full transition-all duration-300"
+                  style="width: 20%"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 8: Exercícios Práticos -->
+        <div class="slide space-y-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Exercícios Práticos
+            </h2>
+            <p class="text-xl text-sage-600 max-w-3xl mx-auto">
+              Pratique com exercícios graduais de arrays unidimensionais e
+              matrizes
+            </p>
+          </div>
+
+          <!-- Arrays Unidimensionais -->
+          <div class="methodology-card rounded-2xl p-8 mb-8">
+            <h3 class="text-2xl font-semibold text-sage-800 mb-6 text-center">
+              📊 Arrays Unidimensionais
+            </h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Exercício 1.1 - Básico -->
+              <div
+                class="bg-emerald-custom-50 border border-emerald-custom-200 rounded-xl p-6"
+              >
+                <div class="flex items-center mb-4">
+                  <div
+                    class="w-8 h-8 bg-emerald-custom-500 text-white rounded-full flex items-center justify-center font-semibold text-sm mr-3"
+                  >
+                    1.1
+                  </div>
+                  <h4 class="font-semibold text-emerald-custom-800">
+                    Básico - Ordem Inversa
+                  </h4>
+                </div>
+
+                <div class="space-y-3 text-sm text-emerald-custom-700">
+                  <p><strong>Objetivo:</strong> Criar programa que:</p>
+                  <ul class="space-y-1 ml-4">
+                    <li>• Declare array de 8 inteiros</li>
+                    <li>• Preencha com valores do usuário</li>
+                    <li>• Exiba na ordem inversa</li>
+                  </ul>
+                </div>
+
+                <div class="mt-4">
+                  <button
+                    onclick="showExerciseCode('1.1')"
+                    class="w-full bg-emerald-custom-500 text-white py-2 rounded-lg hover:bg-emerald-custom-600 transition-colors text-sm"
+                  >
+                    Ver Código Exemplo
+                  </button>
+                </div>
+              </div>
+
+              <!-- Exercício 1.2 - Intermediário -->
+              <div class="bg-sage-50 border border-sage-200 rounded-xl p-6">
+                <div class="flex items-center mb-4">
+                  <div
+                    class="w-8 h-8 bg-sage-500 text-white rounded-full flex items-center justify-center font-semibold text-sm mr-3"
+                  >
+                    1.2
+                  </div>
+                  <h4 class="font-semibold text-sage-800">
+                    Intermediário - Análise Estatística
+                  </h4>
+                </div>
+
+                <div class="space-y-3 text-sm text-sage-700">
+                  <p><strong>Objetivo:</strong> Implementar programa que:</p>
+                  <ul class="space-y-1 ml-4">
+                    <li>• Leia 12 números decimais</li>
+                    <li>• Calcule média aritmética</li>
+                    <li>• Conte acima/abaixo da média</li>
+                    <li>• Exiba números acima da média</li>
+                  </ul>
+                </div>
+
+                <div class="mt-4">
+                  <button
+                    onclick="showExerciseCode('1.2')"
+                    class="w-full bg-sage-500 text-white py-2 rounded-lg hover:bg-sage-600 transition-colors text-sm"
+                  >
+                    Ver Código Exemplo
+                  </button>
+                </div>
+              </div>
+
+              <!-- Exercício 1.3 - Avançado -->
+              <div
+                class="bg-emerald-custom-50 border border-emerald-custom-200 rounded-xl p-6"
+              >
+                <div class="flex items-center mb-4">
+                  <div
+                    class="w-8 h-8 bg-emerald-custom-600 text-white rounded-full flex items-center justify-center font-semibold text-sm mr-3"
+                  >
+                    1.3
+                  </div>
+                  <h4 class="font-semibold text-emerald-custom-800">
+                    Avançado - Análise Completa
+                  </h4>
+                </div>
+
+                <div class="space-y-3 text-sm text-emerald-custom-700">
+                  <p><strong>Objetivo:</strong> Desenvolver programa que:</p>
+                  <ul class="space-y-1 ml-4">
+                    <li>• Array de 15 números aleatórios</li>
+                    <li>• Encontre maior e menor</li>
+                    <li>• Calcule amplitude</li>
+                    <li>• Conte pares e ímpares</li>
+                    <li>• Ordene em ordem crescente</li>
+                  </ul>
+                </div>
+
+                <div class="mt-4">
+                  <button
+                    onclick="showExerciseCode('1.3')"
+                    class="w-full bg-emerald-custom-600 text-white py-2 rounded-lg hover:bg-emerald-custom-700 transition-colors text-sm"
+                  >
+                    Ver Código Exemplo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Matrizes -->
+          <div class="methodology-card rounded-2xl p-8">
+            <h3 class="text-2xl font-semibold text-sage-800 mb-6 text-center">
+              🔢 Matrizes (Arrays 2D)
+            </h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Exercício 2.1 - Básico -->
+              <div
+                class="bg-emerald-custom-50 border border-emerald-custom-200 rounded-xl p-6"
+              >
+                <div class="flex items-center mb-4">
+                  <div
+                    class="w-8 h-8 bg-emerald-custom-500 text-white rounded-full flex items-center justify-center font-semibold text-sm mr-3"
+                  >
+                    2.1
+                  </div>
+                  <h4 class="font-semibold text-emerald-custom-800">
+                    Básico - Matriz 3x3
+                  </h4>
+                </div>
+
+                <div class="space-y-3 text-sm text-emerald-custom-700">
+                  <p><strong>Objetivo:</strong> Criar programa que:</p>
+                  <ul class="space-y-1 ml-4">
+                    <li>• Declare matriz 3x3 de inteiros</li>
+                    <li>• Preencha com valores do usuário</li>
+                    <li>• Exiba matriz formatada</li>
+                    <li>• Calcule soma de todos elementos</li>
+                  </ul>
+                </div>
+
+                <div class="mt-4">
+                  <button
+                    onclick="showExerciseCode('2.1')"
+                    class="w-full bg-emerald-custom-500 text-white py-2 rounded-lg hover:bg-emerald-custom-600 transition-colors text-sm"
+                  >
+                    Ver Código Exemplo
+                  </button>
+                </div>
+              </div>
+
+              <!-- Exercício 2.2 - Intermediário -->
+              <div class="bg-sage-50 border border-sage-200 rounded-xl p-6">
+                <div class="flex items-center mb-4">
+                  <div
+                    class="w-8 h-8 bg-sage-500 text-white rounded-full flex items-center justify-center font-semibold text-sm mr-3"
+                  >
+                    2.2
+                  </div>
+                  <h4 class="font-semibold text-sage-800">
+                    Intermediário - Matriz 4x4 Avançada
+                  </h4>
+                </div>
+
+                <div class="space-y-3 text-sm text-sage-700">
+                  <p><strong>Objetivo:</strong> Implementar programa que:</p>
+                  <ul class="space-y-1 ml-4">
+                    <li>• Crie matriz 4x4 aleatória (1-50)</li>
+                    <li>• Soma diagonal principal/secundária</li>
+                    <li>• Maior elemento de cada linha</li>
+                    <li>• Média de cada coluna</li>
+                  </ul>
+                </div>
+
+                <div class="mt-4">
+                  <button
+                    onclick="showExerciseCode('2.2')"
+                    class="w-full bg-sage-500 text-white py-2 rounded-lg hover:bg-sage-600 transition-colors text-sm"
+                  >
+                    Ver Código Exemplo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal para Código dos Exercícios -->
+          <div
+            id="exerciseModal"
+            class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4"
+          >
+            <div
+              class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            >
+              <div class="p-6 border-b border-sage-200">
+                <div class="flex justify-between items-center">
+                  <h3
+                    id="modalTitle"
+                    class="text-xl font-semibold text-sage-800"
+                  ></h3>
+                  <button
+                    onclick="closeExerciseModal()"
+                    class="text-sage-500 hover:text-sage-700 text-2xl"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+              <div class="p-6">
+                <div id="modalContent" class="space-y-4"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 9: Trabalho -->
+        <div class="slide space-y-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Trabalho
+            </h2>
+            <p class="text-xl text-sage-600 max-w-3xl mx-auto">
+              Sistema de Gerenciamento Escolar - Projeto Integrador
+            </p>
+          </div>
+
+          <!-- Informações do Trabalho -->
+          <div class="methodology-card rounded-2xl p-8 mb-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 bg-emerald-custom-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold"
+                >
+                  2.5
+                </div>
+                <h3 class="font-semibold text-sage-800">Pontuação</h3>
+                <p class="text-sage-600 text-sm">Pontos na disciplina</p>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 bg-sage-500 text-white rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-2xl">📅</span>
+                </div>
+                <h3 class="font-semibold text-sage-800">Prazo</h3>
+                <p class="text-sage-600 text-sm">Até 29/08</p>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 bg-emerald-custom-400 text-white rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-2xl">👥</span>
+                </div>
+                <h3 class="font-semibold text-sage-800">Modalidade</h3>
+                <p class="text-sage-600 text-sm">Individual ou Dupla</p>
+              </div>
+            </div>
+
+            <div
+              class="bg-emerald-custom-50 border border-emerald-custom-200 rounded-xl p-6 mb-6"
+            >
+              <h3 class="text-xl font-semibold text-emerald-custom-800 mb-4">
+                🎯 Sistema de Gerenciamento Escolar
+              </h3>
+              <p class="text-emerald-custom-700 mb-4">
+                Desenvolva um sistema completo que utilize
+                <strong
+                  >arrays, matrizes, procedimentos, funções e
+                  recursividade</strong
+                >
+                para gerenciar informações de alunos e suas notas.
+              </p>
+            </div>
+
+            <!-- Funcionalidades Obrigatórias -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Gestão de Alunos -->
+              <div class="bg-white border border-sage-200 rounded-xl p-6">
+                <h4 class="font-semibold text-sage-800 mb-4 flex items-center">
+                  <span
+                    class="w-8 h-8 bg-emerald-custom-500 text-white rounded-full flex items-center justify-center text-sm mr-3"
+                    >1</span
+                  >
+                  Gestão de Alunos
+                </h4>
+                <ul class="space-y-2 text-sage-700 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-emerald-custom-500 mr-2 mt-1">•</span>
+                    Cadastro de até 50 alunos (array)
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-emerald-custom-500 mr-2 mt-1">•</span>
+                    Dados: nome, matrícula, idade, turma
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-emerald-custom-500 mr-2 mt-1">•</span>
+                    Busca por nome ou matrícula
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-emerald-custom-500 mr-2 mt-1">•</span>
+                    Listagem ordenada alfabeticamente
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Gestão de Notas -->
+              <div class="bg-white border border-sage-200 rounded-xl p-6">
+                <h4 class="font-semibold text-sage-800 mb-4 flex items-center">
+                  <span
+                    class="w-8 h-8 bg-sage-500 text-white rounded-full flex items-center justify-center text-sm mr-3"
+                    >2</span
+                  >
+                  Gestão de Notas
+                </h4>
+                <ul class="space-y-2 text-sage-700 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-sage-500 mr-2 mt-1">•</span>
+                    Matriz de notas (alunos × disciplinas)
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-sage-500 mr-2 mt-1">•</span>
+                    4 disciplinas: Mat, Port, Hist, Ciências
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-sage-500 mr-2 mt-1">•</span>
+                    3 notas por disciplina (bimestres)
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-sage-500 mr-2 mt-1">•</span>
+                    Cálculo de médias por disciplina e geral
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Relatórios -->
+              <div class="bg-white border border-sage-200 rounded-xl p-6">
+                <h4 class="font-semibold text-sage-800 mb-4 flex items-center">
+                  <span
+                    class="w-8 h-8 bg-emerald-custom-400 text-white rounded-full flex items-center justify-center text-sm mr-3"
+                    >3</span
+                  >
+                  Relatórios e Estatísticas
+                </h4>
+                <ul class="space-y-2 text-sage-700 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-emerald-custom-400 mr-2 mt-1">•</span>
+                    Função recursiva para média da turma
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-emerald-custom-400 mr-2 mt-1">•</span>
+                    Procedimento para boletim individual
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-emerald-custom-400 mr-2 mt-1">•</span>
+                    Função para maior e menor nota
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-emerald-custom-400 mr-2 mt-1">•</span>
+                    Relatório aprovados/reprovados (≥6.0)
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Menu Interativo -->
+              <div class="bg-white border border-sage-200 rounded-xl p-6">
+                <h4 class="font-semibold text-sage-800 mb-4 flex items-center">
+                  <span
+                    class="w-8 h-8 bg-sage-400 text-white rounded-full flex items-center justify-center text-sm mr-3"
+                    >4</span
+                  >
+                  Menu Interativo
+                </h4>
+                <ul class="space-y-2 text-sage-700 text-sm">
+                  <li class="flex items-start">
+                    <span class="text-sage-400 mr-2 mt-1">•</span>
+                    Interface amigável com todas opções
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-sage-400 mr-2 mt-1">•</span>
+                    Validação de entrada de dados
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-sage-400 mr-2 mt-1">•</span>
+                    Opções de sair e limpar dados
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-sage-400 mr-2 mt-1">•</span>
+                    Tratamento de erros adequado
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Critérios de Avaliação -->
+            <div class="mt-8 bg-sage-50 border border-sage-200 rounded-xl p-6">
+              <h4 class="font-semibold text-sage-800 mb-4">
+                📋 Critérios de Avaliação
+              </h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <h5 class="font-semibold text-sage-700 mb-2">
+                    Funcionalidade (40%)
+                  </h5>
+                  <ul class="space-y-1 text-sage-600 ml-4">
+                    <li>• Todas as funcionalidades implementadas</li>
+                    <li>• Código executa sem erros</li>
+                    <li>• Validações adequadas</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 class="font-semibold text-sage-700 mb-2">
+                    Estrutura de Dados (30%)
+                  </h5>
+                  <ul class="space-y-1 text-sage-600 ml-4">
+                    <li>• Uso correto de arrays e matrizes</li>
+                    <li>• Implementação de recursividade</li>
+                    <li>• Organização dos dados</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 class="font-semibold text-sage-700 mb-2">Código (20%)</h5>
+                  <ul class="space-y-1 text-sage-600 ml-4">
+                    <li>• Legibilidade e organização</li>
+                    <li>• Comentários explicativos</li>
+                    <li>• Boas práticas de programação</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 class="font-semibold text-sage-700 mb-2">
+                    Interface (10%)
+                  </h5>
+                  <ul class="space-y-1 text-sage-600 ml-4">
+                    <li>• Menu intuitivo e organizado</li>
+                    <li>• Mensagens claras ao usuário</li>
+                    <li>• Experiência de uso adequada</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dicas para o Desenvolvimento -->
+            <div
+              class="mt-6 bg-emerald-custom-50 border border-emerald-custom-200 rounded-xl p-6"
+            >
+              <h4 class="font-semibold text-emerald-custom-800 mb-4">
+                💡 Dicas para o Desenvolvimento
+              </h4>
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-emerald-custom-700"
+              >
+                <div>
+                  <h5 class="font-semibold mb-2">Planejamento:</h5>
+                  <ul class="space-y-1 ml-4">
+                    <li>• Defina as estruturas de dados primeiro</li>
+                    <li>• Implemente uma funcionalidade por vez</li>
+                    <li>• Teste cada função separadamente</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 class="font-semibold mb-2">Implementação:</h5>
+                  <ul class="space-y-1 ml-4">
+                    <li>• Use nomes descritivos para variáveis</li>
+                    <li>• Comente partes complexas do código</li>
+                    <li>• Valide todas as entradas do usuário</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 10: Resumo e Próximos Passos -->
+        <div class="slide space-y-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-light text-sage-800 mb-4">
+              Resumo e Próximos Passos
+            </h2>
+            <p class="text-xl text-sage-600 max-w-3xl mx-auto">
+              Consolidando o aprendizado e planejando a continuidade
+            </p>
+          </div>
+
+          <!-- Resumo dos Conceitos -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="methodology-card rounded-2xl p-6">
+              <h3 class="text-xl font-semibold text-sage-800 mb-4">
+                ✅ Conceitos Dominados
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-emerald-custom-500 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">✓</span>
+                  </div>
+                  <span class="text-sage-700"
+                    >Estrutura e funcionamento de arrays</span
+                  >
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-emerald-custom-500 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">✓</span>
+                  </div>
+                  <span class="text-sage-700"
+                    >Sintaxe de declaração em Java</span
+                  >
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-emerald-custom-500 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">✓</span>
+                  </div>
+                  <span class="text-sage-700"
+                    >Algoritmos de busca e ordenação</span
+                  >
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-emerald-custom-500 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">✓</span>
+                  </div>
+                  <span class="text-sage-700">Matrizes bidimensionais</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="methodology-card rounded-2xl p-6">
+              <h3 class="text-xl font-semibold text-sage-800 mb-4">
+                🚀 Tópicos Para Estudo
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-sage-400 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">📜</span>
+                  </div>
+                  <span class="text-sage-700"
+                    >Listas Dinâmicas (ArrayList)</span
+                  >
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-sage-400 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">📜</span>
+                  </div>
+                  <span class="text-sage-700">Pilhas e Filas</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-sage-400 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">📜</span>
+                  </div>
+                  <span class="text-sage-700">Árvores Binárias</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-sage-400 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">📜</span>
+                  </div>
+                  <span class="text-sage-700"
+                    >Algoritmos de Ordenação Avançados</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="methodology-card rounded-2xl p-6">
+              <h3 class="text-xl font-semibold text-sage-800 mb-4">
+                  📅 Próximas Semanas
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-sage-400 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">12</span>
+                  </div>
+                  <span class="text-sage-700"
+                    >Procedimentos e Funções</span
+                  >
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-sage-400 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">❤️</span>
+                  </div>
+                  <span class="text-red-700 font-medium">Avaliação Parcial - 21/08</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-sage-400 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">22</span>
+                  </div>
+                  <span class="text-sage-700">Escopo e Parâmetros</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <div
+                    class="w-6 h-6 bg-sage-400 rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white text-sm">29</span>
+                  </div>
+                  <span class="text-sage-700"
+                    >Recursividade</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+        
+
+          <!-- Recursos Adicionais -->
+          <div class="methodology-card rounded-2xl p-8">
+            <h3 class="text-2xl font-semibold text-sage-800 mb-6 text-center">
+              Recursos para Aprofundamento
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 bg-emerald-custom-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-2xl">📚</span>
+                </div>
+                <h4 class="font-semibold text-sage-800 mb-2">
+                  Exercícios Extras
+                </h4>
+                <p class="text-sage-600 text-sm">
+                  Pratique com problemas adicionais de complexidade crescente
+                </p>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 bg-emerald-custom-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-2xl">🔬</span>
+                </div>
+                <h4 class="font-semibold text-sage-800 mb-2">
+                  Laboratório Virtual
+                </h4>
+                <p class="text-sage-600 text-sm">
+                  Experimente com diferentes estruturas de dados
+                </p>
+              </div>
+
+              <div class="text-center">
+                <div
+                  class="w-16 h-16 bg-emerald-custom-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <span class="text-2xl">🎯</span>
+                </div>
+                <h4 class="font-semibold text-sage-800 mb-2">
+                  Projetos Práticos
+                </h4>
+                <p class="text-sage-600 text-sm">
+                  Aplique os conhecimentos em projetos reais
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- Navegação -->
+      <div
+        class="fixed bottom-8 left-1/2 transform -translate-x-1/2 flex gap-4 z-50"
+      >
+        <button
+          class="bg-white/90 backdrop-blur-sm border border-sage-300 px-6 py-3 rounded-xl font-medium text-sage-700 hover:bg-sage-50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+          id="prevBtn"
+          onclick="changeSlide(-1)"
+        >
+          ← Anterior
+        </button>
+        <button
+          class="bg-emerald-custom-500 text-white px-6 py-3 rounded-xl font-medium hover:bg-emerald-custom-600 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+          id="nextBtn"
+          onclick="changeSlide(1)"
+        >
+          Próximo →
+        </button>
+      </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>

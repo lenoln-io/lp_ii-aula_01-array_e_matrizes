@@ -1,0 +1,73 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes pulseSoft {
+	0%,
+	100% {
+		opacity: 0.8;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+@keyframes glowSoft {
+	from {
+		box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+	}
+	to {
+		box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+	}
+}
+
+.slide-enter {
+	animation: fadeIn 0.6s ease-out;
+}
+
+.interactive-element {
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-element:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.code-editor {
+	background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+	border: 1px solid #e2e8f0;
+}
+
+.memory-visualization {
+	background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+}
+
+.methodology-card {
+	background: linear-gradient(135deg, #ffffff 0%, #f6f7f6 100%);
+	border: 1px solid #e3e8e3;
+}
+
+.progress-indicator {
+	background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+}
